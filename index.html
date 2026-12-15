@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do you trust your memory?</title>
+<meta name="claude:search" content="An interactive website for teenagers and young adults about false memories and misinformation. Visitors take a short pop-culture memory test, see research on how memories go wrong and spread between people, try a telephone-game demo, learn why AI labels do not stop false memories, and finish with a verify-before-sharing checklist. Bold, colorful, scroll-through explainer with quizzes and charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow left-aligned column, six numbered stops, each with one thing to tap. Headline type drifts like a memory that is slightly off. */
+:root{--bg:#eceef8;--surface:#ffffff;--ink:#161a3a;--muted:#565b82;--accent:#f0245a;--accent2:#2b4bff;--line:#d3d7ea;--good:#0b8a5c;--bad:#c2321f;
+--display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1126;--surface:#1a1d3d;--ink:#eef0ff;--muted:#a6abd3;--accent:#ff5c84;--accent2:#8497ff;--line:#2e3266;--good:#3ddc9f;--bad:#ff8a73}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1126;--surface:#1a1d3d;--ink:#eef0ff;--muted:#a6abd3;--accent:#ff5c84;--accent2:#8497ff;--line:#2e3266;--good:#3ddc9f;--bad:#ff8a73}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+p{margin:0;max-width:62ch}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 22px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px}
+.bar .jump{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.bar .jump button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-weight:600;font-size:14px}
+.bar .jump button:hover{border-color:var(--accent)}
+#soundBtn{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:14px}
+</style>
+<nav class="bar" aria-label="Sections">
+  <div class="wrap">
+    <div class="jump">
+      <button data-go="s1" aria-label="Go to part 1, memory test">1</button>
+      <button data-go="s2" aria-label="Go to part 2, why we remember wrong">2</button>
+      <button data-go="s3" aria-label="Go to part 3, other people">3</button>
+      <button data-go="s4" aria-label="Go to part 4, how it spreads">4</button>
+      <button data-go="s5" aria-label="Go to part 5, AI">5</button>
+      <button data-go="s6" aria-label="Go to part 6, verify">6</button>
+    </div>
+    <button id="soundBtn" aria-pressed="true">Sound: on</button>
+  </div>
+</nav>
+
+<style>
+.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(3rem,13vw,7.2rem);font-weight:800;letter-spacing:-.03em;text-transform:uppercase}
+.hero h1 .mem{display:inline-block;color:var(--ink);text-shadow:.055em .04em 0 color-mix(in srgb,var(--accent) 80%,transparent),-.05em -.035em 0 color-mix(in srgb,var(--accent2) 70%,transparent);animation:drift 5s ease-in-out infinite alternate}
+@keyframes drift{from{text-shadow:.02em .015em 0 color-mix(in srgb,var(--accent) 80%,transparent),-.02em -.01em 0 color-mix(in srgb,var(--accent2) 70%,transparent)}to{text-shadow:.075em .05em 0 color-mix(in srgb,var(--accent) 80%,transparent),-.065em -.045em 0 color-mix(in srgb,var(--accent2) 70%,transparent)}}
+.hero p{font-size:1.2rem;margin:22px 0 24px;color:var(--muted)}
+.hero p strong{color:var(--ink)}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>Do you trust your <span class="mem">memory?</span></h1>
+    <p>You have seen these characters thousands of times. <strong>Take a 30-second test</strong> and find out how much of that you kept.</p>
+    <button class="btn" data-go="s1">Start the test</button>
+  </div>
+</header>
+
+<style>
+section{padding:44px 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--display);font-weight:800;color:var(--accent);font-size:.95rem;letter-spacing:.06em;margin-bottom:8px}
+section h2{font-size:clamp(1.9rem,6vw,3rem);font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+section p+p{margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.src{font-size:.85rem;color:var(--muted);margin-top:14px}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+/* quiz */
+#qCount{font-size:.85rem;color:var(--muted);font-weight:600}
+#qText{font-family:var(--display);font-size:1.6rem;font-weight:800;margin:6px 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:460px){.opts{grid-template-columns:1fr}}
+.opt{min-height:120px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:16px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-weight:600;font-size:1.1rem;transition:transform .12s,border-color .12s}
+.opt:not(:disabled):hover{transform:translateY(-2px);border-color:var(--ink)}
+.opt .letter{font-family:var(--display);font-size:2rem;font-weight:800;color:var(--accent2);line-height:1}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.opt .mark{font-size:.85rem;font-weight:600}
+.opt.right .mark{color:var(--good)}.opt.wrong .mark{color:var(--bad)}
+#qFeedback{margin-top:16px;min-height:1.5em}
+#qNext{margin-top:16px}
+#qDone h3{font-size:1.8rem;font-weight:800;margin-bottom:10px}
+</style>
+<section id="s1">
+  <div class="wrap">
+    <div class="eyebrow">01 / 06</div>
+    <h2>The memory test</h2>
+    <p>No looking it up. Go with what you remember.</p>
+    <div class="card" id="quiz">
+      <div id="qLive">
+        <div id="qCount">Question 1 of 3</div>
+        <div id="qText">The Monopoly man. What is on his face?</div>
+        <div class="opts" id="qOpts">
+          <button class="opt" data-i="0"><span class="letter">A</span><span>He wears a monocle</span><span class="mark"></span></button>
+          <button class="opt" data-i="1"><span class="letter">B</span><span>No monocle</span><span class="mark"></span></button>
+        </div>
+        <p id="qFeedback" aria-live="polite"></p>
+        <button class="btn" id="qNext" hidden>Next question</button>
+      </div>
+      <div id="qDone" hidden>
+        <h3 id="qScore"></h3>
+        <p>If you got one wrong, look at <em>which</em> wrong answer you picked. In the study behind this test, people did not guess randomly. Most of them chose the <strong>same</strong> wrong version, and they felt sure about it.</p>
+        <p>That shared mistake has a name: the Visual Mandela Effect.</p>
+        <button class="btn" data-go="s2" style="margin-top:16px">Why does that happen?</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:340px;margin:4px 0 14px}
+.dots span{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.dots span.hit{background:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.two .card{margin-top:0}
+.two h3{font-size:1.15rem;font-weight:800;margin-bottom:6px}
+.two p{font-size:.97rem}
+</style>
+<section id="s2">
+  <div class="wrap">
+    <div class="eyebrow">02 / 06</div>
+    <h2>Why do we remember things wrong?</h2>
+    <p>Psychologists Deepasri Prasad and Wilma Bainbridge showed people 40 famous logos and characters, each next to altered versions, and asked them to pick the real one.</p>
+    <div class="card">
+      <div class="dots" id="dots" role="img" aria-label="40 dots, 7 highlighted"></div>
+      <p><strong>For 7 of the 40 icons</strong>, people agreed on one specific wrong version and were confident in it. The Monopoly man, Pikachu and C-3PO were all on that list.</p>
+    </div>
+    <div class="two">
+      <div class="card"><h3>Nobody lied to them</h3><p>These people had not been fed a false story. Each one built the same wrong picture independently.</p></div>
+      <div class="card"><h3>Seeing it more did not fix it</h3><p>They had seen the real image many times, and the error held anyway. Expectations explain some cases (a rich old man <em>should</em> have a monocle), but no single cause explains all seven.</p></div>
+    </div>
+    <p style="margin-top:22px"><strong>The point:</strong> a memory can feel familiar, be shared by everyone around you, and still be wrong.</p>
+    <p class="src">Prasad &amp; Bainbridge (2022), <em>Psychological Science</em></p>
+  </div>
+</section>
+
+<style>
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin-bottom:18px;flex-wrap:wrap}
+.toggle button{border:0;background:transparent;padding:9px 16px;font-weight:600;font-size:.95rem}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.bars{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:150px 1fr 52px;align-items:center;gap:10px;font-size:.95rem}
+@media (max-width:480px){.row{grid-template-columns:1fr 52px}.row .lab{grid-column:1/-1}}
+.track{height:26px;background:var(--bg);border-radius:8px;overflow:hidden}
+.fill{height:100%;border-radius:8px;background:var(--accent2);transition:width .5s ease}
+.fill.base{background:var(--muted)}
+.row .num{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+#barNote{margin-top:16px;font-weight:600}
+</style>
+<section id="s3">
+  <div class="wrap">
+    <div class="eyebrow">03 / 06</div>
+    <h2>Other people can change your memory too</h2>
+    <p>249 people aged 11 to 21 watched a 40-second video of a theft, then answered questions about it. Some of them were shown answers that supposedly came from a partner who watched the same video. Some of those answers were true. Some were false.</p>
+    <div class="card">
+      <div class="toggle" role="group" aria-label="Partner's answer">
+        <button id="tWrong" aria-pressed="true">Partner's answer was wrong</button>
+        <button id="tRight" aria-pressed="false">Partner's answer was right</button>
+      </div>
+      <div class="bars" aria-live="polite">
+        <div class="row"><span class="lab">Answered alone</span><div class="track"><div class="fill base" id="b0" style="width:53.8%"></div></div><span class="num" id="n0">54%</span></div>
+        <div class="row"><span class="lab">Saw partner's answer</span><div class="track"><div class="fill" id="b1" style="width:45.7%"></div></div><span class="num" id="n1">46%</span></div>
+      </div>
+      <p class="src">Share of questions answered correctly.</p>
+      <p id="barNote">A wrong partner pulled accuracy down, below what people managed on their own.</p>
+    </div>
+    <p style="margin-top:22px">The same pull works in both directions, which is why it matters who you listen to. Researchers Helen Paterson and Richard Kemp found that what a fellow witness tells you is one of the most powerful ways a false detail gets into your memory, stronger than reading it somewhere.</p>
+    <p class="src">McGuire, London &amp; Wright (2011), <em>Memory</em> · Paterson &amp; Kemp (2006), <em>Applied Cognitive Psychology</em></p>
+  </div>
+</section>
+
+<style>
+.chain{display:flex;gap:6px;margin:14px 0 16px;flex-wrap:wrap}
+.chain span{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:.9rem;color:var(--muted)}
+.chain span.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.chain span.fixed{border-color:var(--good);background:var(--good);color:#fff}
+#msg{font-family:var(--display);font-size:1.45rem;font-weight:500;line-height:1.25;min-height:3.8em}
+#msgWho{font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+</style>
+<section id="s4">
+  <div class="wrap">
+    <div class="eyebrow">04 / 06</div>
+    <h2>How do false memories spread?</h2>
+    <p>You know the telephone game. One person whispers a message, the next repeats it, and by the end it is something else. Memory researchers Raeya Maswood and Suparna Rajaram describe the same thing in real groups: each retelling can carry an error forward, and the people who hear it store the error as their own memory.</p>
+    <div class="card">
+      <span class="tag">Demo, not study data</span>
+      <div class="chain" id="chain" aria-hidden="true"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+      <div id="msgWho">Person 1 says:</div>
+      <div id="msg" aria-live="polite">"Coach moved Friday's practice to 4:30 because the gym floor is being fixed."</div>
+      <div class="acts">
+        <button class="btn" id="passBtn">Pass it on</button>
+        <button class="btn ghost" id="fixBtn" hidden>Let the group compare notes</button>
+        <button class="btn ghost" id="resetBtn" hidden>Start over</button>
+      </div>
+    </div>
+    <p style="margin-top:22px">Their review also found the good news: talking together can <strong>catch</strong> mistakes. When group members check each other against what really happened, errors get dropped instead of passed along.</p>
+    <p class="src">Maswood &amp; Rajaram (2019), <em>Topics in Cognitive Science</em></p>
+  </div>
+</section>
+
+<style>
+.post{border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:360px;background:var(--bg)}
+.post .pic{height:170px;position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--accent2) 55%,#fff) 0 55%,color-mix(in srgb,var(--good) 55%,#fff) 55% 100%)}
+.post .pic::before{content:"";position:absolute;right:34px;top:26px;width:44px;height:44px;border-radius:50%;background:#ffd76a}
+.post .ai{position:absolute;left:10px;bottom:10px;background:#000c;color:#fff;font-size:.75rem;font-weight:600;padding:3px 8px;border-radius:6px}
+.post .cap{padding:10px 12px;font-size:.9rem}
+.guess{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+#aiReveal{margin-top:16px}
+.big{font-family:var(--display);font-weight:800;font-size:3.4rem;color:var(--accent);line-height:1}
+</style>
+<section id="s5">
+  <div class="wrap">
+    <div class="eyebrow">05 / 06</div>
+    <h2>Now add AI</h2>
+    <p>Researchers at the MIT Media Lab showed 200 people a set of ordinary photos. Later, some of them saw AI-edited versions of those photos, or short AI videos made from the edits. <strong>Every edited image carried a label saying AI had changed it.</strong></p>
+    <div class="card">
+      <div class="post" aria-hidden="true"><div class="pic"><span class="ai">Edited with AI</span></div><div class="cap">A post like the ones in your feed, label included.</div></div>
+      <p style="margin-top:16px;font-weight:600">Did the label stop people from remembering the fake version?</p>
+      <div class="guess"><button class="btn ghost" data-ai="yes">Yes, they were warned</button><button class="btn ghost" data-ai="no">No</button></div>
+      <div id="aiReveal" hidden aria-live="polite">
+        <div class="big">2.05×</div>
+        <p id="aiLine"></p>
+        <p>People who saw AI videos built from edited photos reported about twice as many false memories as people who only saw the originals. They were also more confident in them. The label told them the truth, and their memory absorbed the image anyway.</p>
+      </div>
+    </div>
+    <p style="margin-top:22px">Put the last three sections together. Your memory makes its own errors, other people add theirs, and groups pass them on. AI makes realistic fakes cheap to produce and fast to share, so every one of those steps now happens more often.</p>
+    <p class="src">Pataranutaporn, Archiwaranguprok, Chan, Loftus &amp; Maes (2025), <em>CHI '25</em></p>
+  </div>
+</section>
+
+<style>
+.check{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--good);flex:none}
+.check label:has(input:checked){border-color:var(--good)}
+.check b{display:block}
+.check small{color:var(--muted);font-size:.9rem}
+#shareBtn{margin-top:16px}
+#shareMsg{margin-top:12px;font-weight:600;min-height:1.5em}
+</style>
+<section id="s6">
+  <div class="wrap">
+    <div class="eyebrow">06 / 06</div>
+    <h2>Before you share, verify</h2>
+    <p>Feeling sure is not proof. You felt sure about the monocle. Run these four checks before you repost something.</p>
+    <div class="card">
+      <ul class="check">
+        <li><label for="c1"><input type="checkbox" id="c1"><span><b>Find the original source.</b><small>A repost of a screenshot of a clip is the telephone game.</small></span></label></li>
+        <li><label for="c2"><input type="checkbox" id="c2"><span><b>Look for a second reliable source.</b><small>A news outlet, an official page, or the study itself.</small></span></label></li>
+        <li><label for="c3"><input type="checkbox" id="c3"><span><b>Check whether the image or video is AI-made.</b><small>Search for the original. An AI label helps, but it will not protect your memory.</small></span></label></li>
+        <li><label for="c4"><input type="checkbox" id="c4"><span><b>Ask who told you, and how they know.</b><small>Being close to someone makes them easier to believe. It does not make them right.</small></span></label></li>
+      </ul>
+      <button class="btn" id="shareBtn" disabled>Share</button>
+      <p id="shareMsg" aria-live="polite">Tick all four to unlock the share button.</p>
+    </div>
+    <p style="margin-top:22px"><strong>This should not be left to each of us alone.</strong> Schools teach us how to cite a book. They should also teach every student how to check a post, an image and a video, because that is where we get most of our information now.</p>
+  </div>
+</section>
+
+<style>
+footer{padding:36px 0 60px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+footer h2{font-size:1.1rem;color:var(--ink);margin-bottom:10px}
+footer ol{margin:0;padding-left:20px;display:grid;gap:8px;max-width:70ch}
+footer a{color:var(--accent2)}
+</style>
+<footer>
+  <div class="wrap">
+    <h2>Sources</h2>
+    <ol>
+      <li>Prasad, D., &amp; Bainbridge, W. A. (2022). The Visual Mandela Effect as evidence for shared and specific false memories across people. <em>Psychological Science, 33</em>(12). <a href="https://news.uchicago.edu/story/visual-mandela-effect-false-memories-psychology-neuroscience-pikachu-mr-monopoly-waldo" target="_blank" rel="noopener">UChicago summary</a></li>
+      <li>McGuire, K., London, K., &amp; Wright, D. B. (2011). Peer influence on event reports among adolescents and young adults. <em>Memory, 19</em>(6), 674–683. <a href="https://doi.org/10.1080/09658211.2011.602086" target="_blank" rel="noopener">doi.org/10.1080/09658211.2011.602086</a></li>
+      <li>Paterson, H. M., &amp; Kemp, R. I. (2006). Comparing methods of encountering post-event information: The power of co-witness suggestion. <em>Applied Cognitive Psychology, 20</em>(8), 1083–1099.</li>
+      <li>Maswood, R., &amp; Rajaram, S. (2019). Social transmission of false memory in small groups and large networks. <em>Topics in Cognitive Science, 11</em>(4), 687–709. <a href="https://doi.org/10.1111/tops.12348" target="_blank" rel="noopener">doi.org/10.1111/tops.12348</a></li>
+      <li>Pataranutaporn, P., Archiwaranguprok, C., Chan, S., Loftus, E., &amp; Maes, P. (2025). Synthetic human memories: AI-edited images and videos can implant false memories and distort recollection. <em>CHI '25</em>. <a href="https://doi.org/10.1145/3706598.3713697" target="_blank" rel="noopener">doi.org/10.1145/3706598.3713697</a></li>
+    </ol>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+
+  // jump buttons
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click',function(){var t=$(b.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+  });
+
+  // sound
+  var soundOn=true,ctx=null;
+  function tone(freqs){
+    if(!soundOn)return;
+    try{
+      ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+      var t=ctx.currentTime;
+      freqs.forEach(function(f,i){
+        var o=ctx.createOscillator(),g=ctx.createGain();
+        o.type='triangle';o.frequency.value=f;
+        g.gain.setValueAtTime(0.0001,t+i*0.11);
+        g.gain.exponentialRampToValueAtTime(0.15,t+i*0.11+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.11+0.22);
+        o.connect(g);g.connect(ctx.destination);o.start(t+i*0.11);o.stop(t+i*0.11+0.25);
+      });
+    }catch(e){}
+  }
+  var good=[523,784],bad=[311,233],tick=[660];
+  $('soundBtn').addEventListener('click',function(){
+    soundOn=!soundOn;this.setAttribute('aria-pressed',soundOn);this.textContent='Sound: '+(soundOn?'on':'off');tone(tick);
+  });
+
+  // 1. quiz
+  var Q=[
+    {q:'The Monopoly man. What is on his face?',a:['He wears a monocle','No monocle'],c:1,
+     why:'He has never worn a monocle. Many people picture one anyway.'},
+    {q:"Pikachu's tail. What color is the tip?",a:['Black tip','Yellow, no black tip'],c:1,
+     why:'The tail has no black tip. The black is on the ears.'},
+    {q:"C-3PO from Star Wars. What color are his legs?",a:['Both gold','One gold, one partly silver'],c:1,
+     why:'His lower right leg is silver. Most people remember him as all gold.'}
+  ];
+  var qi=0,score=0,opts=$('qOpts').querySelectorAll('.opt');
+  function showQ(){
+    var d=Q[qi];
+    $('qCount').textContent='Question '+(qi+1)+' of '+Q.length;
+    $('qText').textContent=d.q;
+    opts.forEach(function(o,i){o.disabled=false;o.className='opt';o.children[1].textContent=d.a[i];o.children[2].textContent=''});
+    $('qFeedback').textContent='';$('qNext').hidden=true;
+  }
+  opts.forEach(function(o,i){
+    o.addEventListener('click',function(){
+      var d=Q[qi],ok=i===d.c;
+      if(ok)score++;
+      opts.forEach(function(x,j){x.disabled=true;if(j===d.c){x.classList.add('right');x.children[2].textContent='Correct version'}else if(j===i){x.classList.add('wrong');x.children[2].textContent='Your pick'}});
+      $('qFeedback').textContent=(ok?'You got it. ':'Not quite. ')+d.why;
+      $('qNext').textContent=qi<Q.length-1?'Next question':'See my result';
+      $('qNext').hidden=false;tone(ok?good:bad);
+    });
+  });
+  $('qNext').addEventListener('click',function(){
+    qi++;
+    if(qi<Q.length){showQ()}
+    else{
+      $('qLive').hidden=true;$('qDone').hidden=false;
+      $('qScore').textContent='You got '+score+' of '+Q.length+'.';
+    }
+  });
+
+  // 2. dots
+  var hits=[3,8,14,19,25,31,36],dots=$('dots');
+  for(var k=0;k<40;k++){var s=document.createElement('span');if(hits.indexOf(k)>-1)s.className='hit';dots.appendChild(s)}
+
+  // 3. bars (McGuire, London & Wright 2011, Table 1, private-response condition)
+  var D={wrong:{a:53.8,p:45.7,note:'A wrong partner pulled accuracy down, below what people managed on their own.'},
+         right:{a:58.7,p:65.6,note:'A right partner pushed accuracy up. People borrowed the answer either way.'}};
+  function setBars(k){
+    var d=D[k];
+    $('b0').style.width=d.a+'%';$('b1').style.width=d.p+'%';
+    $('n0').textContent=Math.round(d.a)+'%';$('n1').textContent=Math.round(d.p)+'%';
+    $('barNote').textContent=d.note;
+    $('tWrong').setAttribute('aria-pressed',k==='wrong');$('tRight').setAttribute('aria-pressed',k==='right');
+  }
+  $('tWrong').addEventListener('click',function(){setBars('wrong');tone(tick)});
+  $('tRight').addEventListener('click',function(){setBars('right');tone(tick)});
+
+  // 4. telephone
+  var M=["Coach moved Friday's practice to 4:30 because the gym floor is being fixed.",
+         "Coach moved Friday's practice because the gym is being fixed.",
+         "Friday's practice got moved because the gym is closed.",
+         "Friday's practice is off. The gym is closed.",
+         "Practice is cancelled and the gym is closing down."];
+  var step=0,chain=$('chain').children;
+  function drawChain(cls){for(var i=0;i<chain.length;i++){chain[i].className=i<=step?cls:''}}
+  $('passBtn').addEventListener('click',function(){
+    if(step<M.length-1){step++;drawChain('on');$('msgWho').textContent='Person '+(step+1)+' says:';$('msg').textContent='"'+M[step]+'"';tone(tick)}
+    if(step===M.length-1){this.hidden=true;$('fixBtn').hidden=false;$('resetBtn').hidden=false;tone(bad)}
+  });
+  $('fixBtn').addEventListener('click',function(){
+    drawChain('fixed');$('msgWho').textContent='After comparing notes with Person 1, the group agrees:';
+    $('msg').textContent='"'+M[0]+'"';this.hidden=true;tone(good);
+  });
+  $('resetBtn').addEventListener('click',function(){
+    step=0;drawChain('on');$('msgWho').textContent='Person 1 says:';$('msg').textContent='"'+M[0]+'"';
+    $('passBtn').hidden=false;$('fixBtn').hidden=true;this.hidden=true;
+  });
+
+  // 5. AI guess
+  document.querySelectorAll('[data-ai]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var no=b.dataset.ai==='no';
+      $('aiLine').textContent=no?'Right. The label did not stop it.':'That would make sense, but no. The label did not stop it.';
+      $('aiLine').style.fontWeight='600';
+      $('aiReveal').hidden=false;
+      document.querySelectorAll('[data-ai]').forEach(function(x){x.disabled=true});
+      tone(no?good:bad);
+    });
+  });
+
+  // 6. checklist
+  var boxes=document.querySelectorAll('.check input');
+  function upd(){
+    var n=0;boxes.forEach(function(c){if(c.checked)n++});
+    $('shareBtn').disabled=n<boxes.length;
+    $('shareMsg').textContent=n<boxes.length?(boxes.length-n)+' check'+(boxes.length-n===1?'':'s')+' to go.':'All four done. Now it is worth sharing.';
+  }
+  boxes.forEach(function(c){c.addEventListener('change',function(){upd();tone(c.checked?tick:[440])})});
+  $('shareBtn').addEventListener('click',function(){$('shareMsg').textContent='Shared, and checked first. That is the habit.';tone(good)});
+})();
+</script>
+</body>
+</html>

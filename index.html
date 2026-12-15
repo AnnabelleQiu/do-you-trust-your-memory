@@ -63,7 +63,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <header class="hero">
   <div class="wrap">
     <h1>Do you trust your <span class="mem">memory?</span></h1>
-    <p>You have seen these characters thousands of times. <strong>Take a 30-second test</strong> and find out how much of that you kept.</p>
+    <p>You have seen these characters thousands of times. <strong>Take a 1-minute test</strong> and find out how much of that you kept.</p>
     <button class="btn" data-go="s1">Start the test</button>
   </div>
 </header>
@@ -83,6 +83,8 @@ section p+p{margin-top:12px}
 @media (max-width:460px){.opts{grid-template-columns:1fr}}
 .opt{min-height:120px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:16px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-weight:600;font-size:1.1rem;transition:transform .12s,border-color .12s}
 .opt:not(:disabled):hover{transform:translateY(-2px);border-color:var(--ink)}
+.opt .art svg,.opt .art img{display:block;width:100%;height:auto;border-radius:10px}
+.opt .art img{aspect-ratio:4/3;object-fit:contain;background:#fff}
 .opt .letter{font-family:var(--display);font-size:2rem;font-weight:800;color:var(--accent2);line-height:1}
 .opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
 .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
@@ -99,13 +101,14 @@ section p+p{margin-top:12px}
     <p>No looking it up. Go with what you remember.</p>
     <div class="card" id="quiz">
       <div id="qLive">
-        <div id="qCount">Question 1 of 3</div>
+        <div id="qCount">Question 1 of 4</div>
         <div id="qText">The Monopoly man. What is on his face?</div>
         <div class="opts" id="qOpts">
-          <button class="opt" data-i="0"><span class="letter">A</span><span>He wears a monocle</span><span class="mark"></span></button>
-          <button class="opt" data-i="1"><span class="letter">B</span><span>No monocle</span><span class="mark"></span></button>
+          <button class="opt" data-i="0"><span class="letter">A</span><span class="art"></span><span class="txt"></span><span class="mark"></span></button>
+          <button class="opt" data-i="1"><span class="letter">B</span><span class="art"></span><span class="txt"></span><span class="mark"></span></button>
         </div>
         <p id="qFeedback" aria-live="polite"></p>
+        <p id="qSee" hidden><a href="https://news.uchicago.edu/story/visual-mandela-effect-false-memories-psychology-neuroscience-pikachu-mr-monopoly-waldo" target="_blank" rel="noopener" style="color:var(--accent2);font-weight:600">Don't trust us either. Check the real image in the study summary ↗</a></p>
         <button class="btn" id="qNext" hidden>Next question</button>
       </div>
       <div id="qDone" hidden>
@@ -135,7 +138,7 @@ section p+p{margin-top:12px}
     <p>Psychologists Deepasri Prasad and Wilma Bainbridge showed people 40 famous logos and characters, each next to altered versions, and asked them to pick the real one.</p>
     <div class="card">
       <div class="dots" id="dots" role="img" aria-label="40 dots, 7 highlighted"></div>
-      <p><strong>For 7 of the 40 icons</strong>, people agreed on one specific wrong version and were confident in it. The Monopoly man, Pikachu and C-3PO were all on that list.</p>
+      <p><strong>For 7 of the 40 icons</strong>, people agreed on one specific wrong version and were confident in it. The Monopoly man, Pikachu, Curious George and C-3PO were all on that list.</p>
     </div>
     <div class="two">
       <div class="card"><h3>Nobody lied to them</h3><p>These people had not been fed a false story. Each one built the same wrong picture independently.</p></div>
@@ -248,6 +251,26 @@ section p+p{margin-top:12px}
 .check label:has(input:checked){border-color:var(--good)}
 .check b{display:block}
 .check small{color:var(--muted);font-size:.9rem}
+.gh{font-size:1.5rem;font-weight:800;margin:8px 0 10px}
+.scene{position:relative;margin-top:12px}
+.scene svg{display:block;width:100%;height:auto;border-radius:12px}
+.scene .ai{position:absolute;right:8px;bottom:8px;left:auto;background:#0006;color:#fffc;font-size:.65rem;font-weight:500;padding:2px 6px;border-radius:5px}
+.timer{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:12px 0}
+.timer span{display:block;height:100%;width:100%;background:var(--accent)}
+.post.wide{max-width:none;margin-top:12px}
+.post.wide .scene{margin-top:0}.post.wide .scene svg{border-radius:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.chips button{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.95rem}
+.chips button[aria-pressed="true"]{border-color:var(--accent2);background:color-mix(in srgb,var(--accent2) 14%,var(--surface))}
+.chips button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.chips button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media (max-width:560px){.cmp{grid-template-columns:1fr}}
+.cmp figure{margin:0}.cmp figcaption{font-size:.85rem;font-weight:600;color:var(--muted);margin-top:6px}
+#gSpread{margin-top:14px;font-weight:600;min-height:1.5em}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+@media (max-width:560px){.cases{grid-template-columns:1fr}}
+.cases .card{margin-top:0}.cases h3{font-size:1.1rem;font-weight:800;margin:8px 0 6px}.cases p{font-size:.95rem}
 #shareBtn{margin-top:16px}
 #shareMsg{margin-top:12px;font-weight:600;min-height:1.5em}
 </style>
@@ -255,8 +278,51 @@ section p+p{margin-top:12px}
   <div class="wrap">
     <div class="eyebrow">06 / 06</div>
     <h2>Before you share, verify</h2>
-    <p>Feeling sure is not proof. You felt sure about the monocle. Run these four checks before you repost something.</p>
-    <div class="card">
+    <p>Feeling sure is not proof. You felt sure about the monocle. An AI edit is dangerous because it does not just fool you once. You remember the fake, then you pass it on to people who trust you.</p>
+    <div class="cases">
+      <div class="card"><span class="tag">Real case · May 2023</span><h3>A fake explosion moved the stock market</h3><p>An AI-made image of smoke near the Pentagon spread on social media from accounts that looked official. US stocks dipped briefly before officials confirmed nothing had happened.</p></div>
+      <div class="card"><span class="tag">Real case · March 2023</span><h3>The Pope's puffer jacket</h3><p>An AI image of Pope Francis in a white designer puffer coat fooled millions of people. Many only learned it was fake days later, after they had already shared it.</p></div>
+    </div>
+    <p class="src">Both widely reported by the Associated Press, Reuters and others.</p>
+
+    <div class="card" id="game">
+      <span class="tag">Try it yourself · 1 minute</span>
+      <h3 class="gh">The edited post</h3>
+      <div id="g0">
+        <p>You will see a photo for 8 seconds. Try to remember it.</p>
+        <button class="btn" id="gStart" style="margin-top:14px">Show me the photo</button>
+      </div>
+      <div id="g1" hidden>
+        <p>The city's official account posted this photo of Saturday's park cleanup.</p>
+        <div class="scene" id="gOrig"></div>
+        <div class="timer"><span id="gBar"></span></div>
+        <button class="btn ghost" id="gSeen">I've got it</button>
+      </div>
+      <div id="g2" hidden>
+        <p>Two days later, a friend sends this to your group chat.</p>
+        <div class="post wide"><div class="scene" id="gFake"></div><div class="cap"><b>@local.news.now</b> Cleanup turned into chaos. Police shut the park down 😳 share before it gets deleted</div></div>
+        <p style="margin-top:14px;font-weight:600">What do you do?</p>
+        <div class="guess"><button class="btn" data-g="share">Share it</button><button class="btn ghost" data-g="check">Find the original first</button></div>
+        <p id="gSpread" aria-live="polite"></p>
+        <button class="btn" id="gToQ" hidden>Continue</button>
+      </div>
+      <div id="g3" hidden>
+        <p><strong>Memory check, no scrolling back.</strong> Which of these were in the city's <em>original</em> photo? Tap everything you remember.</p>
+        <div class="chips" id="gChips"></div>
+        <button class="btn" id="gCheck">Check my memory</button>
+      </div>
+      <div id="g4" hidden>
+        <h3 class="gh" id="gScore"></h3>
+        <p id="gLine" aria-live="polite"></p>
+        <div class="cmp"><figure><div class="scene" id="gO2"></div><figcaption>The city's original</figcaption></figure><figure><div class="scene" id="gF2"></div><figcaption>The AI-edited repost</figcaption></figure></div>
+        <p>The edit added smoke, a police car and a new banner, and removed the sun, two volunteers and the bin. Did you notice the small "AI info" label in the corner? Most people don't. Your memory can't tell you which version was real. <strong>Only the original source can.</strong></p>
+        <button class="btn ghost" id="gAgain" style="margin-top:14px">Play again</button>
+      </div>
+    </div>
+    <p class="tag" style="margin-top:10px">Demo, not study data</p>
+
+    <h3 class="gh" style="margin-top:34px">Run these four checks before you repost</h3>
+    <div class="card" style="margin-top:0">
       <ul class="check">
         <li><label for="c1"><input type="checkbox" id="c1"><span><b>Find the original source.</b><small>A repost of a screenshot of a clip is the telephone game.</small></span></label></li>
         <li><label for="c2"><input type="checkbox" id="c2"><span><b>Look for a second reliable source.</b><small>A news outlet, an official page, or the study itself.</small></span></label></li>
@@ -321,12 +387,19 @@ footer a{color:var(--accent2)}
   });
 
   // 1. quiz
+  function pic(src,alt){return '<img src="images/'+src+'" alt="'+alt+'" loading="lazy">'}
   var Q=[
-    {q:'The Monopoly man. What is on his face?',a:['He wears a monocle','No monocle'],c:1,
+    {q:'The Monopoly man. Which one is real?',a:['He wears a monocle','No monocle'],
+     img:[pic('monopoly-monocle.jpg','The Monopoly man wearing a monocle'),pic('monopoly-real.jpg','The Monopoly man with no monocle')],c:1,
      why:'He has never worn a monocle. Many people picture one anyway.'},
-    {q:"Pikachu's tail. What color is the tip?",a:['Black tip','Yellow, no black tip'],c:1,
+    {q:'Pikachu. Which one is real?',a:['Black tip on the tail','No black tip on the tail'],
+     img:[pic('pikachu-black-tip.jpg','Pikachu with a black tip on its tail'),pic('pikachu-real.jpg','Pikachu with an all-yellow tail tip')],c:1,
      why:'The tail has no black tip. The black is on the ears.'},
-    {q:"C-3PO from Star Wars. What color are his legs?",a:['Both gold','One gold, one partly silver'],c:1,
+    {q:'Curious George. Which one is real?',a:['A long tail','No tail'],
+     img:[pic('george-tail.jpg','Curious George with a long tail'),pic('george-real.jpg','Curious George with no tail')],c:1,
+     why:'George has no tail. Monkeys usually do, so our memory adds one.'},
+    {q:'C-3PO from Star Wars. Which one is real?',a:['All gold','One lower leg silver'],
+     img:[pic('c3po-all-gold.jpg','C-3PO with all-gold legs'),pic('c3po-real.jpg','C-3PO with a silver lower right leg')],c:1,
      why:'His lower right leg is silver. Most people remember him as all gold.'}
   ];
   var qi=0,score=0,opts=$('qOpts').querySelectorAll('.opt');
@@ -334,15 +407,17 @@ footer a{color:var(--accent2)}
     var d=Q[qi];
     $('qCount').textContent='Question '+(qi+1)+' of '+Q.length;
     $('qText').textContent=d.q;
-    opts.forEach(function(o,i){o.disabled=false;o.className='opt';o.children[1].textContent=d.a[i];o.children[2].textContent=''});
-    $('qFeedback').textContent='';$('qNext').hidden=true;
+    opts.forEach(function(o,i){o.disabled=false;o.className='opt';o.querySelector('.art').innerHTML=d.img[i];o.querySelector('.txt').textContent=d.a[i];o.querySelector('.mark').textContent=''});
+    $('qFeedback').textContent='';$('qNext').hidden=true;$('qSee').hidden=true;
   }
+  showQ();
   opts.forEach(function(o,i){
     o.addEventListener('click',function(){
       var d=Q[qi],ok=i===d.c;
       if(ok)score++;
-      opts.forEach(function(x,j){x.disabled=true;if(j===d.c){x.classList.add('right');x.children[2].textContent='Correct version'}else if(j===i){x.classList.add('wrong');x.children[2].textContent='Your pick'}});
+      opts.forEach(function(x,j){x.disabled=true;var m=x.querySelector('.mark');if(j===d.c){x.classList.add('right');m.textContent='Correct version'}else if(j===i){x.classList.add('wrong');m.textContent='Your pick'}});
       $('qFeedback').textContent=(ok?'You got it. ':'Not quite. ')+d.why;
+      $('qSee').hidden=false;
       $('qNext').textContent=qi<Q.length-1?'Next question':'See my result';
       $('qNext').hidden=false;tone(ok?good:bad);
     });
@@ -406,7 +481,83 @@ footer a{color:var(--accent2)}
     });
   });
 
-  // 6. checklist
+  // 6a. edited-post game
+  function person(x){return '<g transform="translate('+x+',178)"><circle cy="-38" r="7" fill="#8d5a3b"/><rect x="-8" y="-31" width="16" height="22" rx="4" fill="#ff8a00"/><rect x="-7" y="-10" width="5" height="12" fill="#333"/><rect x="2" y="-10" width="5" height="12" fill="#333"/><ellipse cx="14" cy="-14" rx="6" ry="8" fill="#222"/></g>'}
+  function scene(f){
+    var s='<svg viewBox="0 0 320 200" role="img" aria-label="'+(f?'Edited photo: smoke, a police car and a PARK CLOSED banner':'Original photo: volunteers cleaning up a sunny park')+'">';
+    s+='<rect width="320" height="200" fill="'+(f?'#aab0bc':'#9fd4ff')+'"/>';
+    s+=f?'<g fill="#5d616b" opacity=".9"><circle cx="250" cy="42" r="22"/><circle cx="282" cy="30" r="26"/><circle cx="304" cy="56" r="20"/><circle cx="262" cy="14" r="18"/><circle cx="230" cy="22" r="14"/></g>'
+        :'<circle cx="150" cy="32" r="16" fill="#ffd76a"/>';
+    s+='<rect y="125" width="320" height="75" fill="'+(f?'#6f9a5a':'#7cc46a')+'"/>';
+    s+='<rect x="262" y="92" width="14" height="70" fill="#7a4a2a"/><circle cx="269" cy="84" r="32" fill="#2f8a3e"/>';
+    s+='<rect x="38" y="60" width="4" height="112" fill="#555"/><rect x="198" y="60" width="4" height="112" fill="#555"/>';
+    s+='<rect x="42" y="62" width="156" height="30" fill="'+(f?'#d62828':'#1f9d55')+'"/><text x="120" y="82" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="14" fill="#fff">'+(f?'PARK CLOSED':'PARK CLEANUP · SAT')+'</text>';
+    if(f){
+      s+=person(75)+'<rect x="140" y="156" width="96" height="20" rx="6" fill="#f4f4f4" stroke="#222" stroke-width="2"/><rect x="160" y="142" width="54" height="16" rx="4" fill="#1d2a5a"/><rect x="178" y="136" width="9" height="6" fill="#e01e1e"/><rect x="187" y="136" width="9" height="6" fill="#1e5be0"/><rect x="141" y="164" width="94" height="5" fill="#1d2a5a"/><circle cx="160" cy="178" r="8" fill="#222"/><circle cx="216" cy="178" r="8" fill="#222"/>';
+    }else{
+      s+=person(75)+person(120)+person(165)+'<rect x="222" y="148" width="22" height="30" rx="3" fill="#2b6cff"/><rect x="219" y="144" width="28" height="6" rx="2" fill="#1b4fcc"/>';
+    }
+    return s+'</svg>';
+  }
+  var G=[{t:'Smoke in the sky',o:0},{t:'Volunteers in orange vests',o:1},{t:'A police car',o:0},{t:'A blue bin',o:1},{t:'A banner saying PARK CLOSED',o:0},{t:'The sun',o:1}];
+  var gTimer=null,gShared=false;
+  function gShow(n){for(var i=0;i<5;i++)$('g'+i).hidden=i!==n}
+  function gNext(){clearTimeout(gTimer);gShow(2)}
+  $('gOrig').innerHTML=$('gO2').innerHTML=scene(0);
+  $('gFake').innerHTML=$('gF2').innerHTML=scene(1)+'<span class="ai">AI info</span>';
+  $('gStart').addEventListener('click',function(){
+    gShow(1);tone(tick);
+    var bar=$('gBar');bar.style.transition='none';bar.style.width='100%';
+    bar.offsetWidth;bar.style.transition='width 8s linear';bar.style.width='0%';
+    gTimer=setTimeout(gNext,8000);
+  });
+  $('gSeen').addEventListener('click',gNext);
+  document.querySelectorAll('[data-g]').forEach(function(b){
+    b.addEventListener('click',function(){
+      gShared=b.dataset.g==='share';
+      document.querySelectorAll('[data-g]').forEach(function(x){x.disabled=true});
+      if(gShared){
+        var n=[1,6,38,214],k=0;tone(bad);
+        (function grow(){
+          $('gSpread').textContent='Shared. '+n[k]+(n[k]===1?' person has':' people have')+' now seen it from you.';
+          if(++k<n.length)setTimeout(grow,500);else $('gToQ').hidden=false;
+        })();
+      }else{
+        $('gSpread').textContent='Good instinct. Hold that thought. First, a quick memory check.';
+        $('gToQ').hidden=false;tone(good);
+      }
+    });
+  });
+  $('gToQ').addEventListener('click',function(){
+    var c=$('gChips');c.innerHTML='';
+    G.forEach(function(g){var b=document.createElement('button');b.textContent=g.t;b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');tone(tick)});c.appendChild(b)});
+    $('gCheck').disabled=false;gShow(3);
+  });
+  $('gCheck').addEventListener('click',function(){
+    var right=0,fake=[];
+    $('gChips').querySelectorAll('button').forEach(function(b,i){
+      var on=b.getAttribute('aria-pressed')==='true';b.disabled=true;
+      if(on===!!G[i].o)right++;
+      if(on&&!G[i].o)fake.push(G[i].t.toLowerCase());
+      if(G[i].o)b.classList.add('ok');else if(on)b.classList.add('no');
+    });
+    this.disabled=true;
+    $('gScore').textContent=right+' of '+G.length+' right';
+    var line=fake.length
+      ?'The edited post wrote itself into your memory of the original: you remembered '+fake.join(', ')+'. That took less than a minute, with an AI label on the image.'
+      :'Your memory held this time. But you studied the original on purpose. In real life you scroll past things you are not trying to remember, and you often see the fake more than once.';
+    line+=gShared?' And you already shared it. 214 people now have the edited version, and most of them will never see the original.':' You chose to check first, which is the habit that catches this.';
+    $('gLine').textContent=line;
+    gShow(4);tone(fake.length?bad:good);
+  });
+  $('gAgain').addEventListener('click',function(){
+    gShared=false;$('gSpread').textContent='';$('gToQ').hidden=true;
+    document.querySelectorAll('[data-g]').forEach(function(x){x.disabled=false});
+    gShow(0);
+  });
+
+  // 6b. checklist
   var boxes=document.querySelectorAll('.check input');
   function upd(){
     var n=0;boxes.forEach(function(c){if(c.checked)n++});

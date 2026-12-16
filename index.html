@@ -166,7 +166,7 @@ section p+p{margin-top:12px}
   <div class="wrap">
     <div class="eyebrow">03 / 06</div>
     <h2>Other people can change your memory too</h2>
-    <p>249 people aged 11 to 21 watched a 40-second video of a theft, then answered questions about it. Some of them were shown answers that supposedly came from a partner who watched the same video. Some of those answers were true. Some were false.</p>
+    <p>249 participants aged 11 to 25 watched a 40-second video of a theft, then answered questions about it. Some of them were shown answers that supposedly came from a partner who watched the same video. Some of those answers were true. Some were false.</p>
     <div class="card">
       <div class="toggle" role="group" aria-label="Partner's answer">
         <button id="tWrong" aria-pressed="true">Partner's answer was wrong</button>
@@ -271,6 +271,8 @@ section p+p{margin-top:12px}
 .cases{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 @media (max-width:560px){.cases{grid-template-columns:1fr}}
 .cases .card{margin-top:0}.cases h3{font-size:1.1rem;font-weight:800;margin:8px 0 6px}.cases p{font-size:.95rem}
+.schools{margin-top:34px;border-left:6px solid var(--accent)}
+.schools .gh{margin-top:0}
 #shareBtn{margin-top:16px}
 #shareMsg{margin-top:12px;font-weight:600;min-height:1.5em}
 </style>
@@ -280,10 +282,9 @@ section p+p{margin-top:12px}
     <h2>Before you share, verify</h2>
     <p>Feeling sure is not proof. You felt sure about the monocle. An AI edit is dangerous because it does not just fool you once. You remember the fake, then you pass it on to people who trust you.</p>
     <div class="cases">
-      <div class="card"><span class="tag">Real case · May 2023</span><h3>A fake explosion moved the stock market</h3><p>An AI-made image of smoke near the Pentagon spread on social media from accounts that looked official. US stocks dipped briefly before officials confirmed nothing had happened.</p></div>
-      <div class="card"><span class="tag">Real case · March 2023</span><h3>The Pope's puffer jacket</h3><p>An AI image of Pope Francis in a white designer puffer coat fooled millions of people. Many only learned it was fake days later, after they had already shared it.</p></div>
+      <div class="card"><span class="tag">Real case · May 2023</span><h3>A fake explosion moved the stock market</h3><p>An AI-made image of smoke near the Pentagon spread on social media, including from a fake account posing as a news outlet. US stocks dipped briefly before local officials confirmed there was no explosion.</p><p class="src"><a href="https://www.npr.org/2023/05/22/1177590231/fake-viral-images-of-an-explosion-at-the-pentagon-were-probably-created-by-ai" target="_blank" rel="noopener" style="color:var(--accent2)">NPR, May 22, 2023 ↗</a> · <a href="https://www.bloomberg.com/news/articles/2023-05-22/fake-ai-photo-of-pentagon-blast-goes-viral-trips-stocks-briefly" target="_blank" rel="noopener" style="color:var(--accent2)">Bloomberg ↗</a></p></div>
+      <div class="card"><span class="tag">Real case · March 2023</span><h3>The Pope's puffer jacket</h3><p>An AI image of Pope Francis in a white puffer coat went viral and fooled many people online, including celebrities, before it was revealed as made with the AI tool Midjourney.</p><p class="src"><a href="https://www.nbcnews.com/tech/pope-francis-ai-generated-images-fool-internet-rcna76838" target="_blank" rel="noopener" style="color:var(--accent2)">NBC News, March 2023 ↗</a> · <a href="https://www.snopes.com/fact-check/not-real-photo-pope-in-puffy-coat" target="_blank" rel="noopener" style="color:var(--accent2)">Snopes fact-check ↗</a></p></div>
     </div>
-    <p class="src">Both widely reported by the Associated Press, Reuters and others.</p>
 
     <div class="card" id="game">
       <span class="tag">Try it yourself · 1 minute</span>
@@ -315,7 +316,7 @@ section p+p{margin-top:12px}
         <h3 class="gh" id="gScore"></h3>
         <p id="gLine" aria-live="polite"></p>
         <div class="cmp"><figure><div class="scene" id="gO2"></div><figcaption>The city's original</figcaption></figure><figure><div class="scene" id="gF2"></div><figcaption>The AI-edited repost</figcaption></figure></div>
-        <p>The edit added smoke, a police car and a new banner, and removed the sun, two volunteers and the bin. Did you notice the small "AI info" label in the corner? Most people don't. Your memory can't tell you which version was real. <strong>Only the original source can.</strong></p>
+        <p>The edit added smoke, a police car and a new banner, and removed the sun, two volunteers and the bin. Did you notice the small "AI info" label in the corner? Memory alone is not a reliable way to tell which version was real. <strong>The original source is.</strong></p>
         <button class="btn ghost" id="gAgain" style="margin-top:14px">Play again</button>
       </div>
     </div>
@@ -332,7 +333,11 @@ section p+p{margin-top:12px}
       <button class="btn" id="shareBtn" disabled>Share</button>
       <p id="shareMsg" aria-live="polite">Tick all four to unlock the share button.</p>
     </div>
-    <p style="margin-top:22px"><strong>This should not be left to each of us alone.</strong> Schools teach us how to cite a book. They should also teach every student how to check a post, an image and a video, because that is where we get most of our information now.</p>
+    <div class="card schools">
+      <h3 class="gh">Schools Have a Role, Too</h3>
+      <p>Schools should also teach students how to check online information. Learning how to recognize AI-edited content, compare reliable sources, and question what we see online can help students avoid spreading misinformation. These skills should be part of digital literacy education.</p>
+      <p><strong>This should not be left to each of us alone.</strong> Schools teach us how to cite a book. They should also teach every student how to check a post, an image and a video, because that is where we get most of our information now.</p>
+    </div>
   </div>
 </section>
 
@@ -545,9 +550,9 @@ footer a{color:var(--accent2)}
     this.disabled=true;
     $('gScore').textContent=right+' of '+G.length+' right';
     var line=fake.length
-      ?'The edited post wrote itself into your memory of the original: you remembered '+fake.join(', ')+'. That took less than a minute, with an AI label on the image.'
-      :'Your memory held this time. But you studied the original on purpose. In real life you scroll past things you are not trying to remember, and you often see the fake more than once.';
-    line+=gShared?' And you already shared it. 214 people now have the edited version, and most of them will never see the original.':' You chose to check first, which is the habit that catches this.';
+      ?'You picked '+fake.join(', ')+', which appeared only in the edited post. Did the edited image influence what you remembered? Compare it with the original below to find out.'
+      :'You did not pick anything from the edited post. Compare the two versions below to see everything that changed. In real life you scroll past posts you are not trying to remember, and you may see a fake more than once.';
+    line+=gShared?' And you already shared it. In this demo, 214 people saw the edited version from you, and most of them may never see the original.':' You chose to check first, which is the habit that catches this.';
     $('gLine').textContent=line;
     gShow(4);tone(fake.length?bad:good);
   });
